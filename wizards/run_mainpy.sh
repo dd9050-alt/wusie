@@ -1,12 +1,18 @@
 #!/bin/bash
 
-# 设置自定义模块路径
-export PYTHONPATH="/home/zhang/Logistic_Robot2025"
-echo ${PYTHONPATH}
+set -e
 
-# 设置python script工作目录
-cd /home/zhang/Logistic_Robot2025
+# 设置项目根目录为当前脚本所在目录的上一级
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="${PROJECT_DIR}"
+echo "${PYTHONPATH}"
+
+# 优先使用本机 raspi 环境；也可以通过 PYTHON_BIN=/path/to/python 覆盖
+PYTHON_BIN="${PYTHON_BIN:-/home/dongyurong/miniconda3/envs/raspi/bin/python}"
+
+# 设置 python script 工作目录
+cd "${PROJECT_DIR}"
 
 # 运行视觉文件
-sudo /home/zhang/miniconda3/envs/computer_vision/bin/python3.8 proj/main.py
+sudo -E "${PYTHON_BIN}" proj/main.py
 cd -
